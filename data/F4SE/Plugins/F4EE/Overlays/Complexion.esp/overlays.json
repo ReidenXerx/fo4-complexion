@@ -3767,7 +3767,7 @@
  },
  {
   "id": "Complexion_BulletScars_F01",
-  "name": "Complexion - healed bullet wounds",
+  "name": "Complexion - (Right Chest)(Female) Bullet Scars",
   "slots": [
    {
     "slot": 3,
@@ -3781,7 +3781,7 @@
  },
  {
   "id": "Complexion_BulletScars_F02",
-  "name": "Complexion - healed bullet wounds",
+  "name": "Complexion - (Belly)(Female) Bullet Scars",
   "slots": [
    {
     "slot": 3,
@@ -3795,7 +3795,7 @@
  },
  {
   "id": "Complexion_BulletScars_M01",
-  "name": "Complexion - healed bullet wounds",
+  "name": "Complexion - (Left Chest)(Male) Bullet Scars",
   "slots": [
    {
     "slot": 3,
@@ -3809,7 +3809,7 @@
  },
  {
   "id": "Complexion_BulletScars_M02",
-  "name": "Complexion - healed bullet wounds",
+  "name": "Complexion - (Upper Back)(Male) Bullet Scars",
   "slots": [
    {
     "slot": 3,

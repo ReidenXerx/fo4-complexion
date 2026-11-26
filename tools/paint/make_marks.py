@@ -617,7 +617,13 @@ for _tid, _args in (
         ('Complexion_BiteScarDog_M02', ('vex_dogbite_m02.png', 'forearm', -1, 'front', 3.85, None)),
         # human bites on the RIGHT, so one person's dog and human bites never land on each other
         ('Complexion_BiteScarHuman_F01', ('vex_humanbite_f01.png', 'forearm', 1, 'front', 3.5, None)),
-        ('Complexion_BiteScarHuman_M01', ('vex_humanbite_m01.png', 'upper_arm', 1, 'outer', 3.85, None, 5.0))):
+        ('Complexion_BiteScarHuman_M01', ('vex_humanbite_m01.png', 'upper_arm', 1, 'outer', 3.85, None, 5.0)),
+        # Vex (11-26, v4): bullet-scar clusters on the main spot of the old painted ones (scars of 1 px = 0.03 cm,
+        # the men's 0.033); args after from_end: shift up, across outwards (cm)
+        ('Complexion_BulletScars_F01', ('vex_bulletscars_f01.png', 'chest', 1, '', 6.66, None, -2.6, 4.9)),
+        ('Complexion_BulletScars_F02', ('vex_bulletscars_f02.png', 'belly', 0, '', 4.98, None, 1.4)),
+        ('Complexion_BulletScars_M01', ('vex_bulletscars_m01.png', 'chest', -1, '', 7.39, None, -0.2, 4.5)),
+        ('Complexion_BulletScars_M02', ('vex_bulletscars_m02.png', 'upper_back', 0, '', 5.68, None, 8.6))):
     _row = next(r for r in MARKS if r[0] == _tid)
     replace_row(_tid, 'artist', _args, _row[4], _row[5])
 
@@ -638,6 +644,10 @@ NAMES = {
     'Complexion_BiteScarDog_M02': '(Left Forearm)(Male) Dog Bite',
     'Complexion_BiteScarHuman_F01': '(Right Forearm)(Female) Human Bite',
     'Complexion_BiteScarHuman_M01': '(Right Shoulder)(Male) Human Bite',
+    'Complexion_BulletScars_F01': '(Right Chest)(Female) Bullet Scars',
+    'Complexion_BulletScars_F02': '(Belly)(Female) Bullet Scars',
+    'Complexion_BulletScars_M01': '(Left Chest)(Male) Bullet Scars',
+    'Complexion_BulletScars_M02': '(Upper Back)(Male) Bullet Scars',
     # each says which body it is for: in LooksMenu's Add list the female and male ones otherwise read the same
     'Complexion_SynthShell_F01': '(Body)(Female) Synthetic Skin - Seams',
     'Complexion_SynthShell_M01': '(Body)(Male) Synthetic Skin - Seams',
@@ -743,7 +753,8 @@ def paint(painter, m, rng, args):
         import artist_flat
         file, place, side, face, height_cm, from_end_cm, *rest = args
         return artist_flat.place_design(m, HERE / 'art' / 'contrib' / file, place, side, face, height_cm,
-                                        from_end_cm=from_end_cm, shift_cm=rest[0] if rest else 0.0)
+                                        from_end_cm=from_end_cm, shift_cm=rest[0] if rest else 0.0,
+                                        across_cm=rest[1] if len(rest) > 1 else 0.0)
     if painter.startswith('skin.'):
         return getattr(skin, painter[5:])(m, rng, *args)
     for module in (real, marks, realism, life, hands, synthskin, synth55413):   # real first: its painters replace the old ones (10-09)
