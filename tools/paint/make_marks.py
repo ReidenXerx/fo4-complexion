@@ -623,7 +623,12 @@ for _tid, _args in (
         ('Complexion_BulletScars_F01', ('vex_bulletscars_f01.png', 'chest', 1, '', 6.66, None, -2.6, 4.9)),
         ('Complexion_BulletScars_F02', ('vex_bulletscars_f02.png', 'belly', 0, '', 4.98, None, 1.4)),
         ('Complexion_BulletScars_M01', ('vex_bulletscars_m01.png', 'chest', -1, '', 7.39, None, -0.2, 4.5)),
-        ('Complexion_BulletScars_M02', ('vex_bulletscars_m02.png', 'upper_back', 0, '', 5.68, None, 8.6))):
+        ('Complexion_BulletScars_M02', ('vex_bulletscars_m02.png', 'upper_back', 0, '', 5.68, None, 8.6)),
+        # Vex (11-26, v3): fresh cigarette burns on the old ones' spots, each burn ~1.1 cm (1 px = 0.0053 cm, men 0.0058)
+        ('Complexion_CigBurns_F01', ('vex_cigburns_fresh_f01.png', 'thigh', 1, 'front', 3.88, None, -0.33)),
+        ('Complexion_CigBurns_F02', ('vex_cigburns_fresh_f02.png', 'thigh', -1, 'front', 3.83, None, 2.15)),
+        ('Complexion_CigBurns_M01', ('vex_cigburns_fresh_m01.png', 'forearm', -1, 'front', 4.1, None, 1.22)),
+        ('Complexion_CigBurns_M02', ('vex_cigburns_fresh_m02.png', 'thigh', -1, 'front', 4.14, None, 1.26))):
     _row = next(r for r in MARKS if r[0] == _tid)
     replace_row(_tid, 'artist', _args, _row[4], _row[5])
 
@@ -648,6 +653,10 @@ NAMES = {
     'Complexion_BulletScars_F02': '(Belly)(Female) Bullet Scars',
     'Complexion_BulletScars_M01': '(Left Chest)(Male) Bullet Scars',
     'Complexion_BulletScars_M02': '(Upper Back)(Male) Bullet Scars',
+    'Complexion_CigBurns_F01': '(Right Thigh)(Female) Fresh Cig Burn',
+    'Complexion_CigBurns_F02': '(Left Thigh)(Female) Fresh Cig Burn',
+    'Complexion_CigBurns_M01': '(Left Forearm)(Male) Fresh Cig Burn',
+    'Complexion_CigBurns_M02': '(Left Thigh)(Male) Fresh Cig Burn',
     # each says which body it is for: in LooksMenu's Add list the female and male ones otherwise read the same
     'Complexion_SynthShell_F01': '(Body)(Female) Synthetic Skin - Seams',
     'Complexion_SynthShell_M01': '(Body)(Male) Synthetic Skin - Seams',

@@ -3067,7 +3067,7 @@
  },
  {
   "id": "Complexion_CigBurns_F01",
-  "name": "Complexion - fresh cigarette burns",
+  "name": "Complexion - (Right Thigh)(Female) Fresh Cig Burn",
   "slots": [
    {
     "slot": 3,
@@ -3081,7 +3081,7 @@
  },
  {
   "id": "Complexion_CigBurns_F02",
-  "name": "Complexion - fresh cigarette burns",
+  "name": "Complexion - (Left Thigh)(Female) Fresh Cig Burn",
   "slots": [
    {
     "slot": 3,
@@ -3095,7 +3095,7 @@
  },
  {
   "id": "Complexion_CigBurns_M01",
-  "name": "Complexion - fresh cigarette burns",
+  "name": "Complexion - (Left Forearm)(Male) Fresh Cig Burn",
   "slots": [
    {
     "slot": 3,
@@ -3109,7 +3109,7 @@
  },
  {
   "id": "Complexion_CigBurns_M02",
-  "name": "Complexion - fresh cigarette burns",
+  "name": "Complexion - (Left Thigh)(Male) Fresh Cig Burn",
   "slots": [
    {
     "slot": 3,
