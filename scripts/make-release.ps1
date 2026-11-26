@@ -83,11 +83,15 @@ foreach ($dest in $files.Keys) {
 # The compiled scripts without this machine's paths in them.
 & python (Join-Path $root 'scripts\strip-pex.py') (Join-Path $out 'Scripts') 'Complexion'
 if ($LASTEXITCODE) { throw 'strip-pex failed' }
+# Looks built but not yet approved stay out of the zip (tools\release_hold.py says which and why).
+& python (Join-Path $root 'tools\release_hold.py') $out
+if ($LASTEXITCODE) { throw 'a held look is still in the release (tools\release_hold.py)' }
 
 & python (Join-Path $root 'tools\fomod_pack.py') $out $version
 if ($LASTEXITCODE) { throw 'the installer does not validate (tools\fomod_pack.py)' }
 
-Compress-Archive -Path (Join-Path $out '*') -DestinationPath $zip
-$hash = (Get-FileHash $zip).Hash.ToLower()
-Write-Host ("packed {0}  {1} bytes  sha256 {2}" -f $zip, (Get-Item $zip).Length, $hash)
+# Zipped by Python, streaming: Compress-Archive held the whole 4.6 GB in memory and died at capped-run's 8 GB cap
+# (0.1.11), and Get-FileHash fails under capped-run's Windows PowerShell.
+& python -c "import hashlib,pathlib,sys,zipfile; src=pathlib.Path(sys.argv[1]); z=pathlib.Path(sys.argv[2]); f=zipfile.ZipFile(z,'w',zipfile.ZIP_DEFLATED,compresslevel=6); [f.write(p,p.relative_to(src).as_posix()) for p in sorted(src.rglob('*')) if p.is_file()]; f.close(); h=hashlib.sha256(); fh=open(z,'rb'); [h.update(b) for b in iter(lambda: fh.read(1<<20), b'')]; print('packed %s  %d bytes  sha256 %s' % (z, z.stat().st_size, h.hexdigest()))" $out $zip
+if ($LASTEXITCODE) { throw 'zipping failed' }
 Write-Host 'Nothing was uploaded.'
