@@ -1,0 +1,187 @@
+{
+  "mod": "Complexion",
+  "name": "Complexion",
+  "version": "0.1.12",
+  "author": "DuduPhudu",
+  "nexus": 109681,
+  "pages": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "text": [
+        "# Complexion",
+        "Every NPC gets skin overlays the first time you meet them, and keeps them: tattoos, scars, moles, freckles, body hair, bruises, grime. The look fits the person: raiders are inked, scarred and grimy, settlers mostly plain, the Institute almost untouched.",
+        "",
+        "# What it does",
+        "- **A look for everyone**: decided once, when you first meet someone, and kept, see [[looks]]",
+        "- **Named characters**: 201 of them, women and men, wear a signature look of their own, see [[signature]]",
+        "- **Its own overlays**: over 700 painted for Complexion, see [[marks]]",
+        "- **Your packs too**: the LooksMenu overlay packs you have installed are handed out alongside, see [[packs]]",
+        "- **The overlay window**: pick overlays by hand, for anyone or for yourself, see [[window]]",
+        "",
+        "# Start here",
+        "- [[settings]]: what each MCM option and button does",
+        "- [[rof]]: keep it or remove it, and clearing its leftovers",
+        "- [[compat]]: bodies, other mods, what it works with",
+        "- [[help]]: when something looks wrong"
+      ]
+    },
+    {
+      "id": "looks",
+      "title": "How looks are chosen",
+      "text": [
+        "# Once, and kept",
+        "Complexion decides a person's look the first time they are near you, puts it on, and never changes it again. There is no cloak spell and no scanning in the background: one decision and one rebuild per person, ever.",
+        "",
+        "# Who they are decides",
+        "- **22 groups** by faction and by place: raiders, the three Nuka-World gangs, Gunners, Triggermen, the Brotherhood, the Minutemen, the Railroad, the Children of Atom, the Institute, raiders' captives, Diamond City, Goodneighbor, farmers and more. Each has its own odds and its own styles.",
+        "- **Everyday layer**: everyone can get moles, body hair and skin detail, whatever their group.",
+        "- **Living rough**: grime and the rougher marks go only to people who live rough; studio-quality tattoos only to people who do not.",
+        "- **Body hair matches head hair**, grey goes to the old, and the skin tone is read so marks suit it.",
+        "- **A faction's emblem** goes only to its own people.",
+        "",
+        "# One look, not a pile",
+        "- Never more than six overlays on anyone",
+        "- One style per person, never three of a kind",
+        "- No two tattoos on one spot",
+        "- Pieces that break the lore (superheroes, real brands) and poor-quality ones are never handed out",
+        "",
+        "# Never touched",
+        "- **You**: the player is never given a random look; use [[window|the overlay window]] to choose yours",
+        "- The dead and children",
+        "- Anyone in an AAF scene: Complexion waits until it is over"
+      ]
+    },
+    {
+      "id": "signature",
+      "title": "Named characters",
+      "text": [
+        "# Signature looks",
+        "201 named characters, women and men, wear a look of their own, the same in every game, matched to their story and outfit: Cait scarred from the Combat Zone, Piper all but plain, Danse under the Brotherhood's mark, Fahrenheit inked.",
+        "",
+        "Their looks are fixed: no dice are rolled for them. You can still change anyone's look by hand in the [[window]]."
+      ]
+    },
+    {
+      "id": "marks",
+      "title": "Complexion's own overlays",
+      "text": [
+        "# Painted for Complexion",
+        "Over 700 overlays for the CBBE body (women) and the male body (men):",
+        "- **Skin**: moles, freckles, birthmarks, stretch marks, acne, tan lines",
+        "- **Hair**: body hair, chest hair, pubic hair, in the colours of head hair",
+        "- **Scars**: bullet scars, cigarette burns, dog and human bites, stitched scars, burns",
+        "- **Tattoos**: classic flash, faction emblems, tribal, script and more",
+        "- **Wear**: bruises, grime, blood",
+        "- **Adult and degrading pieces**: only while [[settings]] allows them",
+        "",
+        "Each fades out before the neck and wrist seams, where the body meets the head and hands.",
+        "",
+        "> Many scars, bites, burns and tattoos are drawn by Vex, Complexion's tattoo artist."
+      ]
+    },
+    {
+      "id": "packs",
+      "title": "Your overlay packs",
+      "text": [
+        "# Optional",
+        "Complexion includes no other author's overlays, and needs none. If you have LooksMenu overlay packs installed, it hands out the ones it knows alongside its own: about 1,900 overlays of 16 popular packs, sorted from their pictures by kind, body spot, size and style.",
+        "",
+        "- A pack it does not know is left alone: none of its overlays are handed out at random.",
+        "- Every installed overlay can still be put on by hand in the [[window]], by name."
+      ]
+    },
+    {
+      "id": "window",
+      "title": "The overlay window",
+      "text": [
+        "# Choose by hand",
+        "Aim at someone, or at no one for yourself, and press {key:Complexion:complexion_window|the window's hotkey}. Or use the buttons in [[settings]].",
+        "> The hotkey is not bound until you set it in MCM > Complexion.",
+        "",
+        "They stand still, undressed and framed by the camera, and the window lists every overlay that fits them, by category, with a search.",
+        "- **A click** puts an overlay on or takes it off, live, and the camera goes to where it sits. **Whole body** steps back.",
+        "- **Random** rolls a look; **Clear** takes Complexion's overlays off.",
+        "- **Apply** keeps it: their look from then on.",
+        "- **Cancel**, or the hotkey again, puts back exactly what they had, clothes included.",
+        "- Pages turn with the mouse wheel, Page Up / Page Down or the bumpers.",
+        "",
+        "Complexion's own overlays show with a picture; other packs' by name. Companions nearby stand still while the window is open."
+      ]
+    },
+    {
+      "id": "settings",
+      "title": "Settings",
+      "mcm": true,
+      "text": [
+        "# Switches",
+        "- **Hand out overlays**: {setting:Complexion:bEnabled:General|On}. Off: nobody new gets overlays from Complexion; people who have theirs keep them.",
+        "- **Adult and degrading pieces**: {setting:Complexion:bAdult:General|On}. Slave stamps, chains, sexual tattoos, bites and hickeys, words in marker: on raiders' captives, raiders and the Nuka-World gangs at low odds, and with Rapport on NPCs whose persona is vulgar. Takes effect for people met from now on.",
+        "",
+        "# Buttons",
+        "- **Open the window on the NPC I aimed at / on me**: opens [[window|the overlay window]] when you close the MCM.",
+        "- **Roll everyone again**: forgets every look Complexion gave and decides everyone anew as you meet them. Overlays other mods put on them are kept.",
+        "- **Clear every overlay**: LooksMenu forgets every overlay on everyone, including leftovers of Random Overlay Framework and ones you set by hand on NPCs. Do it outside any AAF scene, then save and load. See [[rof]].",
+        "- **What do the people around me wear?**: writes every overlay on each person within about 20 metres, and what Complexion decided for them, to Complexion.log (Documents\\My Games\\Fallout4\\F4SE)."
+      ]
+    },
+    {
+      "id": "rof",
+      "title": "Moving from Random Overlay Framework",
+      "text": [
+        "# Keep it or remove it",
+        "- **Using its tattoo packs?** Keep Random Overlay Framework (Invictusblade's packs need its plugin) and install RobCo Patcher: Complexion switches ROF's handing-out off without touching its files or your save, and tells you in game if it could not.",
+        "- **Not using its packs?** Uninstall it.",
+        "",
+        "# Then",
+        "- Load your save and press MCM > Complexion > **Clear every overlay** once, outside any AAF scene.",
+        "- Then save and load. Complexion gives people their looks again as you meet them."
+      ]
+    },
+    {
+      "id": "compat",
+      "title": "Compatibility",
+      "text": [
+        "# Needs",
+        "- Fallout 4 1.10.163, 1.10.984 or 1.11.x, F4SE, Runtime Database (on every game version), LooksMenu, MCM",
+        "",
+        "# Bodies",
+        "Overlays are drawn on a body's UV map, so they line up only on the body they were made for.",
+        "- **Women**: CBBE or CBBE 3BBB, any BodySlide preset",
+        "- **Men**: the vanilla male body or BodyTalk",
+        "- **Not supported**: the vanilla female body. Its UV map differs from CBBE's, so marks land in the wrong places.",
+        "",
+        "# Works with",
+        "- **AAF**: nobody is touched during a scene, and AAF's own overlays are kept",
+        "- **Rapport**: its overlays (sweat and more) are kept and drawn on top; vulgar personas get lewd marks while adult pieces are on",
+        "- **Other mods' overlays** on an NPC are kept and drawn on top of Complexion's",
+        "- **Random Overlay Framework**: only with RobCo Patcher, see [[rof]]",
+        "",
+        "# Incompatible",
+        "- **Upscaling plugins** (DLSS, FSR, XeSS upscalers): they corrupt skin overlays with artifacts"
+      ]
+    },
+    {
+      "id": "help",
+      "title": "Troubleshooting",
+      "text": [
+        "# Stray rectangles or marks in the wrong place",
+        "The body is not one Complexion supports (the vanilla female body, most often). See [[compat]].",
+        "",
+        "# Doubled or piled-up overlays after leaving ROF",
+        "Random Overlay Framework's leftovers. Press **Clear every overlay** once, then save and load, see [[rof]].",
+        "",
+        "# Someone has no overlays",
+        "- **Hand out overlays** is off, see [[settings]]",
+        "- They are in an AAF scene: Complexion waits until it is over",
+        "- The player, the dead and children are never given any",
+        "",
+        "# Someone's look changed after an update",
+        "Their body hair was another colour than their head hair, so Complexion chose their look again, once. Looks you picked in the window are never changed.",
+        "",
+        "# Reporting a problem",
+        "Press **What do the people around me wear?** next to the person, and post Complexion.log (Documents\\My Games\\Fallout4\\F4SE) on the Nexus page or Discord."
+      ]
+    }
+  ]
+}

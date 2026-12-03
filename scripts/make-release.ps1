@@ -38,6 +38,8 @@ $files = [ordered]@{
     'MCM\Config\Complexion\keybinds.json'    = 'data\MCM\Config\Complexion\keybinds.json'
     'Interface\ComplexionMenu.swf'            = 'build\interface\ComplexionMenu.swf'
     'F4SE\Plugins\Complexion\thumbs.json'    = 'data\F4SE\Plugins\Complexion\thumbs.json'
+    # The in-game manual for Wiki Framework (Nexus 112143); without it the file does nothing.
+    'WikiFramework\Complexion.json'          = 'data\WikiFramework\Complexion.json'
 }
 foreach ($tree in 'Textures\Overlays\Complexion', 'Textures\Complexion', 'Materials\Overlays\Complexion', 'F4SE\Plugins\F4EE\Overlays\Complexion.esp', 'F4SE\Plugins\F4EE\Tints\Complexion.esp', 'F4SE\Plugins\RobCo_Patcher\race') {
     Get-ChildItem (Join-Path $root "data\$tree") -File -Recurse | ForEach-Object {

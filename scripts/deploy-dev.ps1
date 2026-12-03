@@ -43,6 +43,8 @@ $files = [ordered]@{
     # C-19: the overlay window (scripts\build-interface.ps1) and the index of its pictures (tools\paint\thumbs.py)
     'Interface\ComplexionMenu.swf'                 = 'build\interface\ComplexionMenu.swf'
     'F4SE\Plugins\Complexion\thumbs.json'         = 'data\F4SE\Plugins\Complexion\thumbs.json'
+    # The in-game manual for Wiki Framework (Nexus 112143)
+    'WikiFramework\Complexion.json'               = 'data\WikiFramework\Complexion.json'
 }
 
 # Complexion's own overlays (tools\paint\make_marks.py): every file under these folders, as it is.
