@@ -59,6 +59,12 @@ not. If you do not use its packs, uninstall it instead. Either way, load your sa
 *Clear every overlay* once (outside any AAF scene), then save and load. Complexion puts its own looks back as you
 meet people.
 
+## Uninstalling
+
+Overlays live in the save (LooksMenu keeps them). MCM > Complexion: turn *Hand out overlays* off, press *Clear
+every overlay* (outside any AAF scene), save, then uninstall. Other packs' overlays that Complexion handed out
+stay on people otherwise.
+
 ## Building
 
 See CLAUDE.md, "Build".

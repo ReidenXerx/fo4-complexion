@@ -121,7 +121,7 @@
         "# Buttons",
         "- **Open the window on the NPC I aimed at / on me**: opens [[window|the overlay window]] when you close the MCM.",
         "- **Roll everyone again**: forgets every look Complexion gave and decides everyone anew as you meet them. Overlays other mods put on them are kept.",
-        "- **Clear every overlay**: LooksMenu forgets every overlay on everyone, including leftovers of Random Overlay Framework and ones you set by hand on NPCs. Do it outside any AAF scene, then save and load. See [[rof]].",
+        "- **Clear every overlay**: LooksMenu forgets every overlay on everyone, including leftovers of Random Overlay Framework and ones you set by hand on NPCs. Do it outside any AAF scene, then save and load. See [[rof]]. To uninstall Complexion, turn **Hand out overlays** off first, press this, save, then uninstall: otherwise other packs' overlays it handed out stay on people.",
         "- **What do the people around me wear?**: writes every overlay on each person within about 20 metres, and what Complexion decided for them, to Complexion.log (Documents\\My Games\\Fallout4\\F4SE)."
       ]
     },

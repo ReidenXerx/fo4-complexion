@@ -340,15 +340,22 @@ Function MenuRollAgain()
 EndFunction
 
 ; Random Overlay Framework's leftovers, and everything else: LooksMenu forgets every overlay on everyone. Complexion
-; puts its own looks back as people are seen.
+; puts its own looks back as people are seen -- unless "Hand out overlays" is off: that is the way to uninstall.
+; The switch is read here, before anyone is seen again: settings otherwise reach the plugin only every few polls,
+; and a switch turned off a moment ago in this same menu would let the people around be dressed again at once.
 Function MenuClearAll()
 	If !_plugin
 		Debug.MessageBox("Complexion: Complexion.dll is not connected.")
 		Return
 	EndIf
+	PushSettings()
 	Overlays.ClearAll()
 	Complexion:DLL.Unapply()
-	Debug.MessageBox("Complexion: every overlay on everyone is cleared, Random Overlay Framework's included. Save and load to see it everywhere; Complexion puts its own looks back as you meet people.")
+	If _mcm && !MCM.GetModSettingBool(ModName, "bEnabled:General")
+		Debug.MessageBox("Complexion: every overlay on everyone is cleared, and \"Hand out overlays\" is off, so Complexion puts none back. Save, load to check, then you can uninstall Complexion.")
+	Else
+		Debug.MessageBox("Complexion: every overlay on everyone is cleared, Random Overlay Framework's included. Save and load to see it everywhere; Complexion puts its own looks back as you meet people.")
+	EndIf
 EndFunction
 
 ;---------------------------------------------------------------------------

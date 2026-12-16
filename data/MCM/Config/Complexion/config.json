@@ -18,7 +18,7 @@
           "type": "switcher",
           "id": "bEnabled:General",
           "text": "Hand out overlays",
-          "help": "Off: nobody new gets overlays from Complexion. People who already have theirs keep them.",
+          "help": "Off: nobody new gets overlays from Complexion. People who already have theirs keep them, until you press Clear every overlay (the way to uninstall).",
           "valueOptions": {
             "sourceType": "ModSettingBool"
           }
@@ -86,7 +86,7 @@
         {
           "type": "button",
           "text": "Clear every overlay",
-          "help": "For moving from Random Overlay Framework: LooksMenu forgets every overlay on everyone, ROF's leftovers included (and any you set by hand on NPCs). Complexion then puts its own looks back as you meet people. Do it outside of any AAF scene, then save and load.",
+          "help": "For moving from Random Overlay Framework: LooksMenu forgets every overlay on everyone, ROF's leftovers included (and any you set by hand on NPCs). Complexion then puts its own looks back as you meet people. Do it outside of any AAF scene, then save and load. To uninstall Complexion: turn Hand out overlays off first, then press this, save, and uninstall.",
           "action": {
             "type": "CallFunction",
             "form": "Complexion.esp|800",
