@@ -1,7 +1,7 @@
 {
   "mod": "Complexion",
   "name": "Complexion",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "author": "DuduPhudu",
   "nexus": 109681,
   "pages": [
@@ -20,6 +20,7 @@
         "- **The overlay window**: pick overlays by hand, for anyone or for yourself, see [[window]]",
         "",
         "# Start here",
+        "- [[controls]]: the keys, and the controller",
         "- [[settings]]: what each MCM option and button does",
         "- [[rof]]: keep it or remove it, and clearing its leftovers",
         "- [[compat]]: bodies, other mods, what it works with",
@@ -97,16 +98,35 @@
       "text": [
         "# Choose by hand",
         "Aim at someone, or at no one for yourself, and press {key:Complexion:complexion_window|the window's hotkey}. Or use the buttons in [[settings]].",
-        "> The hotkey is not bound until you set it in MCM > Complexion.",
+        "> The hotkey is keyboard only and not bound until you set it in MCM > Complexion. On a controller, open the window from the MCM buttons, see [[controls]].",
         "",
         "They stand still, undressed and framed by the camera, and the window lists every overlay that fits them, by category, with a search.",
         "- **A click** puts an overlay on or takes it off, live, and the camera goes to where it sits. **Whole body** steps back.",
         "- **Random** rolls a look; **Clear** takes Complexion's overlays off.",
         "- **Apply** keeps it: their look from then on.",
         "- **Cancel**, or the hotkey again, puts back exactly what they had, clothes included.",
-        "- Pages turn with the mouse wheel, Page Up / Page Down or the bumpers.",
+        "- Pages turn with the mouse wheel, Page Up / Page Down or the bumpers. Every control is in [[controls]].",
         "",
         "Complexion's own overlays show with a picture; other packs' by name. Companions nearby stand still while the window is open."
+      ]
+    },
+    {
+      "id": "controls",
+      "title": "Controls",
+      "text": [
+        "# Keyboard and mouse",
+        "Set the hotkey in MCM > Complexion > Overlay window. Until you bind it there, none is set.",
+        "- Open the overlay window on the NPC in your sights, or on you: {key:Complexion:complexion_window|not set}",
+        "- In the window: click an overlay to put it on or take it off; the mouse wheel or Page Up / Page Down turn pages",
+        "- Arrow keys move between overlays, Space puts the one in focus on or off",
+        "- Enter applies, Esc or Tab cancels (the hotkey again cancels too)",
+        "- In the search box, Enter searches and Esc leaves it",
+        "",
+        "# Controller",
+        "- Open the window: MCM > Complexion > **Open the window on the NPC I aimed at** or **Open the window on me** (it opens when you close the menu). The hotkey is keyboard only: MCM hotkeys cannot hold a pad button.",
+        "- In the window: D-pad moves between overlays, A puts the one in focus on or off",
+        "- LB / RB turn pages, LT / RT change the category",
+        "- X applies, B cancels, Y rolls a random look"
       ]
     },
     {
