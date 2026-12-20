@@ -89,6 +89,27 @@ if ($LASTEXITCODE) { throw 'strip-pex failed' }
 & python (Join-Path $root 'tools\release_hold.py') $out
 if ($LASTEXITCODE) { throw 'a held look is still in the release (tools\release_hold.py)' }
 
+# The overlay textures go into one archive, "Complexion - Textures.ba2", which the game loads with Complexion.esp
+# (alasdairn 12-20, asked by RowanSkie). They are ~96% empty skin, so zlib takes 4.6 GB loose to ~180 MB on disk.
+# BSArch's -fo4dds writes a version 1 archive, the one old-gen reads; next-gen and AE read it too. The window's
+# picture atlases (Textures\Complexion) and the materials stay loose: Scaleform's img:// loads and the material
+# files are tiny, so nothing gains from moving them and nothing can break.
+$bsarch = 'D:\bsarch\BSArch.exe'
+if (-not (Test-Path $bsarch)) { throw "no BSArch at $bsarch" }
+$stage = Join-Path $dist "ba2-stage-$version"
+if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
+New-Item -ItemType Directory -Force -Path (Join-Path $stage 'Textures') | Out-Null
+Move-Item (Join-Path $out 'Textures\Overlays') (Join-Path $stage 'Textures\Overlays')
+$packed = @(Get-ChildItem $stage -File -Recurse).Count
+$ba2 = Join-Path $out 'Complexion - Textures.ba2'
+& $bsarch pack $stage $ba2 -fo4dds -z -share | Out-Null
+if ($LASTEXITCODE -or -not (Test-Path $ba2)) { throw 'BSArch failed to pack the overlay textures' }
+# Version 1, DX10, and every file in it: read from the archive's own header.
+& python -c "import struct,sys; h=open(sys.argv[1],'rb').read(24); m,v,t,n=struct.unpack('<4sI4sI',h[:16]); ok=m==b'BTDX' and v==1 and t==b'DX10' and n==int(sys.argv[2]); print('ba2 v%d %s %d files (packed %s)' % (v,t.decode(),n,sys.argv[2])); sys.exit(0 if ok else 1)" $ba2 $packed
+if ($LASTEXITCODE) { throw 'the texture archive is not a version 1 DX10 archive of every overlay texture' }
+Remove-Item $stage -Recurse -Force
+if (-not @(Get-ChildItem (Join-Path $out 'Textures') -Recurse -File).Count) { Remove-Item (Join-Path $out 'Textures') -Recurse -Force }
+
 & python (Join-Path $root 'tools\fomod_pack.py') $out $version
 if ($LASTEXITCODE) { throw 'the installer does not validate (tools\fomod_pack.py)' }
 
