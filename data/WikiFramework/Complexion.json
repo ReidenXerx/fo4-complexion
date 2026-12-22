@@ -1,7 +1,7 @@
 {
   "mod": "Complexion",
   "name": "Complexion",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "author": "DuduPhudu",
   "nexus": 109681,
   "pages": [
@@ -129,7 +129,7 @@
         "- LB / RB: pages. LT / RT: category",
         "- Y: Random. L3 (press the left stick): Clear. R3 (press the right stick): Whole body. View / Back: switch Them / Me",
         "- X: Apply. B: Cancel",
-        "- The search box needs a keyboard; on a controller, browse by category."
+        "- Search: D-pad Up past the top row (or with nothing listed) opens a keyboard on screen. A types, X deletes, Y adds a space, B closes it."
       ]
     },
     {

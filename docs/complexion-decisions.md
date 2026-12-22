@@ -401,7 +401,8 @@ tally).
 - While it is open the window owns the pad: every pad button but Start is kept from the game's controls, and a button
   pressed then stays kept until let go (B's release opens the Pip-Boy, QM 1.6.2).
 - Pad map: D-pad / left stick move, A toggles, LB/RB pages, LT/RT category, X Apply, B Cancel, Y Random, L3 Clear,
-  R3 Whole body, View/Back Them-Me. The search box stays keyboard only; categories reach every overlay.
+  R3 Whole body, View/Back Them-Me. Search (0.1.16, "no exceptions"): D-pad Up past the top row, or with nothing
+  listed, opens Wiki Framework 1.0.1's on-screen keyboard (A type, X delete, Y space, B done); every letter searches.
 - Opening it on a pad: the MCM buttons (aimed-at NPC, or me). No gameplay pad combo: one would clash with other
   mods' pad controls and MCM already gives the route the owner's rule names.
 

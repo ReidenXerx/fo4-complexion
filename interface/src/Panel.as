@@ -70,6 +70,16 @@ package {
 		private var _searchLeftAt:int = -1000;  // Esc / Enter that left the search: not also Cancel / Accept
 		private var _padSeen:Boolean = false;   // the DLL passes the pad (PadEvent): its controls come only that way
 
+		// 0.1.16: the pad's search keyboard (Wiki Framework 1.0.1's): D-pad Up past the top row opens it. Rows of ten;
+		// the last row is SPACE (0-3), DEL (4-6), DONE (7-9). Drawn only: the mouse has a real keyboard.
+		private static const KB_ROWS:Array = ["abcdefghij", "klmnopqrst", "uvwxyz0123", "456789-'.&"];
+		private static const KB_KEY:Number = 32;
+		private var _kb:Sprite;
+		private var _kbCursor:Shape;
+		private var _kbOpen:Boolean = false;
+		private var _kbRow:int = 0;
+		private var _kbCol:int = 0;
+
 		private var _title:TextField;
 		private var _status:TextField;
 		private var _countText:TextField;
@@ -167,6 +177,7 @@ package {
 			Button("Whole body", X + 176, bottom, 96, Whole, 14);
 			Button("Apply", X + W - 226, bottom, 100, Apply);
 			Button("Cancel", X + W - 120, bottom, 104, Cancel);
+			BuildKeyboard();
 
 			addEventListener(MouseEvent.MOUSE_WHEEL, function (e:MouseEvent):void { Wheel(e.delta > 0 ? -1 : 1); });
 			addEventListener(Event.ADDED_TO_STAGE, OnStage);
@@ -264,6 +275,10 @@ package {
 			_sex = "";
 			_build = "";
 			_search.text = "";
+			_kbOpen = false;
+			if (_kb) {
+				_kb.visible = false;
+			}
 			Unload();
 			_title.text = "Complexion";
 			_status.text = "";
@@ -323,13 +338,19 @@ package {
 			if (early && (a_control == "Cancel" || a_control == "Accept")) {
 				return true;  // the key that opened the window, not an answer
 			}
+			if (_kbOpen) {
+				if (a_pressed) {
+					KeyboardPad(a_control);
+				}
+				return true;
+			}
 			var ours:Boolean = true;
 			switch (a_control) {
 				case "Cancel":    if (a_pressed) { Cancel(); } break;
 				case "Accept":    if (a_pressed) { ToggleFocus(); } break;
 				case "XButton":   if (a_pressed) { Apply(); } break;
 				case "YButton":   if (a_pressed) { Roll(); } break;
-				case "Up":        if (a_pressed) { Move(-COLS); } break;
+				case "Up":        if (a_pressed) { if (AtTop()) { KeyboardShow(true); } else { Move(-COLS); } } break;
 				case "Down":      if (a_pressed) { Move(COLS); } break;
 				case "Left":      if (a_pressed) { Move(-1); } break;
 				case "Right":     if (a_pressed) { Move(1); } break;
@@ -728,6 +749,142 @@ package {
 		private function Send(a_event:String, ... a_args):void {
 			if (_f4se && _f4se.SendExternalEvent != null) {
 				_f4se.SendExternalEvent.apply(_f4se, [a_event].concat(a_args));
+			}
+		}
+
+		// ---- the pad's search keyboard (0.1.16, Wiki Framework 1.0.1's pattern)
+
+		// Up from the top row of the first page, or with nothing listed, goes to the search.
+		private function AtTop():Boolean {
+			return _items.length == 0 || (_page == 0 && _focus >= 0 && _focus < COLS);
+		}
+
+		private function BuildKeyboard():void {
+			_kb = new Sprite();
+			var back:Shape = new Shape();
+			back.graphics.lineStyle(1, 0xFFFFFF, 0.8);
+			back.graphics.beginFill(0x000000, 0.96);
+			back.graphics.drawRect(-8, -8, 10 * KB_KEY + 14, 5 * KB_KEY + 40);
+			back.graphics.endFill();
+			_kb.addChild(back);
+			_kbCursor = new Shape();
+			_kbCursor.graphics.beginFill(0xFFFFFF, 0.35);
+			_kbCursor.graphics.drawRect(0, 0, KB_KEY - 2, KB_KEY - 2);
+			_kbCursor.graphics.endFill();
+			_kb.addChild(_kbCursor);
+			for (var r:int = 0; r < KB_ROWS.length; r++) {
+				for (var c:int = 0; c < 10; c++) {
+					KeyCell(r, c, c, String(KB_ROWS[r]).charAt(c).toUpperCase());
+				}
+			}
+			KeyCell(4, 0, 3, "SPACE");
+			KeyCell(4, 4, 6, "DEL");
+			KeyCell(4, 7, 9, "DONE");
+			var hint:TextField = Text(_kb, 12, 0, 5 * KB_KEY + 6, 10 * KB_KEY);
+			hint.text = "A  Type     X  Delete     Y  Space     B  Done";
+			_kb.x = X + (W - 10 * KB_KEY) / 2;
+			_kb.y = GRID_Y + 12;
+			_kb.visible = false;
+			_kb.mouseEnabled = false;
+			_kb.mouseChildren = false;
+			addChild(_kb);
+		}
+
+		private function KeyCell(a_row:int, a_c0:int, a_c1:int, a_label:String):void {
+			var cell:Shape = new Shape();
+			var w:Number = (a_c1 - a_c0 + 1) * KB_KEY - 2;
+			cell.graphics.lineStyle(1, 0xFFFFFF, 0.6);
+			cell.graphics.beginFill(0xFFFFFF, 0.06);
+			cell.graphics.drawRect(0, 0, w, KB_KEY - 2);
+			cell.graphics.endFill();
+			cell.x = a_c0 * KB_KEY;
+			cell.y = a_row * KB_KEY;
+			_kb.addChild(cell);
+			var t:TextField = Text(_kb, 14, cell.x, cell.y + 5, w);
+			var f:TextFormat = t.defaultTextFormat;
+			f.align = "center";
+			t.defaultTextFormat = f;
+			t.text = a_label;
+		}
+
+		// The last row's three wide keys: the first and last column of the one under a_col.
+		private static function Span(a_col:int):Array {
+			return a_col <= 3 ? [0, 3] : (a_col <= 6 ? [4, 6] : [7, 9]);
+		}
+
+		private function KeyboardShow(a_show:Boolean):void {
+			if (!_kb || _closing) {
+				return;
+			}
+			_kbOpen = a_show;
+			_kb.visible = a_show;
+			if (stage && stage.focus == _search) {
+				stage.focus = null;
+			}
+			if (a_show) {
+				_kbRow = 0;
+				_kbCol = 0;
+				KeyboardCursor();
+			}
+		}
+
+		private function KeyboardCursor():void {
+			var c0:int = _kbCol;
+			var c1:int = _kbCol;
+			if (_kbRow == 4) {
+				var span:Array = Span(_kbCol);
+				c0 = span[0];
+				c1 = span[1];
+			}
+			_kbCursor.x = c0 * KB_KEY;
+			_kbCursor.y = _kbRow * KB_KEY;
+			_kbCursor.width = (c1 - c0 + 1) * KB_KEY - 2;
+		}
+
+		private function KeyboardPad(a_control:String):void {
+			switch (a_control) {
+				case "Up":      _kbRow = (_kbRow + 4) % 5; break;
+				case "Down":    _kbRow = (_kbRow + 1) % 5; break;
+				case "Left":    _kbCol = _kbRow == 4 ? (Span(_kbCol)[0] + 9) % 10 : (_kbCol + 9) % 10; break;
+				case "Right":   _kbCol = _kbRow == 4 ? (Span(_kbCol)[1] + 1) % 10 : (_kbCol + 1) % 10; break;
+				case "Accept":  KeyboardType(); return;
+				case "XButton": KeyboardEdit("del"); return;
+				case "YButton": KeyboardEdit(" "); return;
+				case "Cancel":  KeyboardShow(false); return;
+				default:        return;
+			}
+			if (_kbRow == 4) {
+				_kbCol = Span(_kbCol)[0];
+			}
+			KeyboardCursor();
+		}
+
+		private function KeyboardType():void {
+			if (_kbRow < 4) {
+				KeyboardEdit(String(KB_ROWS[_kbRow]).charAt(_kbCol));
+			} else if (_kbCol <= 3) {
+				KeyboardEdit(" ");
+			} else if (_kbCol <= 6) {
+				KeyboardEdit("del");
+			} else {
+				KeyboardShow(false);
+			}
+			KeyboardCursor();
+		}
+
+		// Every letter searches at once, as Enter does in the search box.
+		private function KeyboardEdit(a_what:String):void {
+			var t:String = _search.text;
+			if (a_what == "del") {
+				t = t.substr(0, Math.max(0, t.length - 1));
+			} else if (t.length < _search.maxChars) {
+				t += a_what;
+			}
+			if (t != _search.text) {
+				_search.text = t;
+				_page = 0;
+				_focus = -1;
+				Ask();
 			}
 		}
 
