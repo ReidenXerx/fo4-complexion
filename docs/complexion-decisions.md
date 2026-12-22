@@ -403,6 +403,10 @@ tally).
 - Pad map: D-pad / left stick move, A toggles, LB/RB pages, LT/RT category, X Apply, B Cancel, Y Random, L3 Clear,
   R3 Whole body, View/Back Them-Me. Search (0.1.16, "no exceptions"): D-pad Up past the top row, or with nothing
   listed, opens Wiki Framework 1.0.1's on-screen keyboard (A type, X delete, Y space, B done); every letter searches.
+- 0.1.17, from Fo4-mcp's virtual-pad run of 0.1.16 (all steps passed): the keyboard's Tab is kept from the game too
+  (it opened the Pip-Boy behind the closing window; the hook tells the window Cancel itself); the MCM buttons wait
+  for the pause menu to close only when it is open (a waiting request fired minutes later); the panel lower-cases
+  the mode (Papyrus's pooled "Me" stopped a second View press going back to Them).
 - Opening it on a pad: the MCM buttons (aimed-at NPC, or me). No gameplay pad combo: one would clash with other
   mods' pad controls and MCM already gives the route the owner's rule names.
 

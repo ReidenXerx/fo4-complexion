@@ -85,6 +85,7 @@ package {
 		private var _countText:TextField;
 		private var _pageText:TextField;
 		private var _search:TextField;
+		private var _searchHint:TextField;
 		private var _cards:Array = [];
 		private var _chips:Array = [];
 		private var _them:Sprite;
@@ -128,10 +129,13 @@ package {
 			_search.y = Y + 170;
 			_search.width = 80;
 			_search.height = 24;
-			var hint:TextField = Text(this, 12, X + 16 + 4 * 94 + 4, Y + 150, 84);
-			hint.text = "Search:";
+			// "Search" inside the box while it is empty: above it, it ran into the Scars button (0.1.17).
+			_searchHint = Text(this, 15, X + 16 + 4 * 94 + 4, Y + 170, 80);
+			_searchHint.text = "Search";
+			_searchHint.alpha = 0.45;
 			addChild(box);
 			addChild(_search);
+			_search.addEventListener(Event.CHANGE, function (e:Event):void { SearchHint(); });
 
 			for (var i:int = 0; i < PER; i++) {
 				var card:Sprite = new Sprite();
@@ -198,7 +202,8 @@ package {
 		public function SetTarget(a_name:String, a_canThem:Boolean, a_mode:String, a_female:Boolean, a_build:String):void {
 			_title.text = a_name;
 			_canThem = a_canThem;
-			_mode = a_mode;
+			// Papyrus pools strings without case: "me" can arrive as "Me" (a second View press never went back, 0.1.16).
+			_mode = String(a_mode).toLowerCase();
 			_sex = a_female ? "Female" : "Male";
 			_build = a_build;
 			_mounted = {};
@@ -275,6 +280,7 @@ package {
 			_sex = "";
 			_build = "";
 			_search.text = "";
+			SearchHint();
 			_kbOpen = false;
 			if (_kb) {
 				_kb.visible = false;
@@ -329,6 +335,7 @@ package {
 			if (stage && stage.focus == _search) {
 				stage.focus = null;
 				_searchLeftAt = getTimer();
+				SearchHint();
 			}
 			ProcessPad(a_control, true);
 		}
@@ -398,6 +405,7 @@ package {
 			var y:Number = stage.mouseY;
 			if (_search.hitTestPoint(x, y, true)) {
 				stage.focus = _search;
+				SearchHint();
 				return;
 			}
 			for (var i:int = 0; i < _clickables.length; i++) {
@@ -505,6 +513,7 @@ package {
 					stage.focus = null;
 					_searchLeftAt = getTimer();
 				}
+				SearchHint();
 				return;
 			}
 			switch (e.keyCode) {
@@ -882,9 +891,16 @@ package {
 			}
 			if (t != _search.text) {
 				_search.text = t;
+				SearchHint();
 				_page = 0;
 				_focus = -1;
 				Ask();
+			}
+		}
+
+		private function SearchHint():void {
+			if (_searchHint) {
+				_searchHint.visible = _search.text.length == 0 && !(stage && stage.focus == _search);
 			}
 		}
 

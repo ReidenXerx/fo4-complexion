@@ -102,16 +102,29 @@ namespace CX::Pad
 		// Pip-Boy over it, as in Quartermaster 1.6.2), and a button pressed while it was open stays the window's until
 		// it is let go, even if the window closed on it (the Pip-Boy opens on B's release). Start is left to the game:
 		// the pause menu is how a player leaves anything.
+		// The keyboard's Tab too (0.1.17): it cancels the window, and the game's Pip-Boy key opened the Pip-Boy behind
+		// it on the same press (Fo4-mcp, 0.1.16). Keyboard ids are Windows VK codes.
 		constexpr std::uint32_t kStart = 0x0010;
-		std::uint32_t           g_eat = 0;  // masks pressed while open, eaten until released
+		constexpr std::uint32_t kTab = 0x10000 | 0x09;  // keyboard keys carry 0x10000 here, pad masks do not
+		std::uint32_t           g_eat = 0;    // pad masks pressed while open, eaten until released
+		bool                    g_eatTab = false;
 
-		std::uint32_t PadMask(const RE::InputEvent* a_event)
+		// The key the window owns, 0 for any other event: a pad button but Start, or the keyboard's Tab.
+		std::uint32_t Owned(const RE::InputEvent* a_event)
 		{
 			const auto* button = a_event->As<RE::ButtonEvent>();
-			if (!button || button->device.get() != RE::INPUT_DEVICE::kGamepad) {
+			if (!button) {
 				return 0;
 			}
-			return static_cast<std::uint32_t>(button->idCode) & 0xFFFF;
+			const auto id = static_cast<std::uint32_t>(button->idCode);
+			switch (button->device.get()) {
+			case RE::INPUT_DEVICE::kGamepad:
+				return (id & 0xFFFF) == kStart ? 0 : (id & 0xFFFF);
+			case RE::INPUT_DEVICE::kKeyboard:
+				return id == 0x09 ? kTab : 0;
+			default:
+				return 0;
+			}
 		}
 
 		void Hook(RE::BSInputEventReceiver* a_this, const RE::InputEvent* a_queue)
@@ -124,6 +137,11 @@ namespace CX::Pad
 							if (const auto control = ControlOf(static_cast<std::uint32_t>(button->idCode) & 0xFFFF); !control.empty()) {
 								Send(control);
 							}
+						}
+						// Tab is kept from the game below, so the movie may never see it: the window is told here
+						// (a second Cancel, if the movie saw it too, does nothing).
+						if (button->device.get() == RE::INPUT_DEVICE::kKeyboard && static_cast<std::uint32_t>(button->idCode) == 0x09 && button->QJustPressed()) {
+							Send("Cancel"sv);
 						}
 					} else if (const auto* stick = e->As<RE::ThumbstickEvent>()) {
 						if (stick->idCode == RE::ThumbstickEvent::kLeft) {
@@ -138,7 +156,7 @@ namespace CX::Pad
 			if (!original) {
 				return;
 			}
-			if (!a_queue || (!open && !g_eat)) {
+			if (!a_queue || (!open && !g_eat && !g_eatTab)) {
 				original(a_this, a_queue);
 				return;
 			}
@@ -147,23 +165,33 @@ namespace CX::Pad
 			const RE::InputEvent* head = a_queue;
 			std::vector<std::pair<RE::InputEvent*, RE::InputEvent*>> relink;  // (event before it, it)
 			std::uint32_t released = 0;
+			bool          releasedTab = false;
 			RE::InputEvent* prev = nullptr;
 			for (auto* e = const_cast<RE::InputEvent*>(a_queue); e;) {
 				auto* next = e->next;
-				const auto mask = PadMask(e);
+				const auto key = Owned(e);
 				bool eat = false;
-				if (mask && mask != kStart) {
+				if (key) {
 					const bool down = e->As<RE::ButtonEvent>()->value != 0.0F;
+					const bool tab = key == kTab;
 					if (open) {
 						eat = true;
 						if (down) {
-							g_eat |= mask;
+							if (tab) {
+								g_eatTab = true;
+							} else {
+								g_eat |= key;
+							}
 						}
 					} else {
-						eat = (g_eat & mask) != 0;
+						eat = tab ? g_eatTab : (g_eat & key) != 0;
 					}
 					if (!down) {
-						released |= mask;
+						if (tab) {
+							releasedTab = true;
+						} else {
+							released |= key;
+						}
 					}
 				}
 				if (eat) {
@@ -179,6 +207,9 @@ namespace CX::Pad
 				e = next;
 			}
 			g_eat &= ~released;
+			if (releasedTab) {
+				g_eatTab = false;
+			}
 			if (head) {
 				original(a_this, head);
 			}

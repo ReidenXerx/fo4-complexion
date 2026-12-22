@@ -431,6 +431,12 @@ Function MenuOpenWindowMe()
 EndFunction
 
 Function OpenWindowAfterMenu(Int aiTarget)
+	; Only from inside the pause menu (MCM): called from anywhere else it opens now. A request left waiting opened the
+	; window minutes later, on an unrelated close of the pause menu (Fo4-mcp's pad test, 0.1.16).
+	If !UI.IsMenuOpen("PauseMenu")
+		OpenWindowOn(aiTarget)
+		Return
+	EndIf
 	_winAfterMenu = True
 	_winAfterTarget = aiTarget
 	RegisterForMenuOpenCloseEvent("PauseMenu")
