@@ -391,6 +391,20 @@ tally).
 - Only existing, approved templates are used; new signature art (the draft's ink-stained fingers, needle marks) would
   go through the render and approval route of C-22.
 
+## C-26: The overlay window works on a controller (Dudu, 2026-12-22: "all our mods gamepad friendly, no exceptions")
+
+- The window has no menu input context (C-19, 0x8 once locked a Silhouette player out), so the game never hands its
+  movie the pad's menu controls: the pad mapping in Panel.as never received a press. Quartermaster had the same gap
+  (QM 1.0.7). src/Pad.cpp hooks MenuControls (as QM and VATS Bullets) and passes pad buttons and the left stick to
+  Menu_mc.PadEvent while ComplexionMenu is open, known from a MenuOpenCloseEvent sink (never GetMenuOpen per event:
+  the Tacticool scar).
+- While it is open the window owns the pad: every pad button but Start is kept from the game's controls, and a button
+  pressed then stays kept until let go (B's release opens the Pip-Boy, QM 1.6.2).
+- Pad map: D-pad / left stick move, A toggles, LB/RB pages, LT/RT category, X Apply, B Cancel, Y Random, L3 Clear,
+  R3 Whole body, View/Back Them-Me. The search box stays keyboard only; categories reach every overlay.
+- Opening it on a pad: the MCM buttons (aimed-at NPC, or me). No gameplay pad combo: one would clash with other
+  mods' pad controls and MCM already gives the route the owner's rule names.
+
 ## C-4: Rules carried over from Silhouette (2026-10-02)
 
 - One decision per NPC, made once and kept; nothing re-rolls on load.

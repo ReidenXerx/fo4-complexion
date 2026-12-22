@@ -68,6 +68,7 @@ package {
 		private var _clickables:Array = [];
 		private var _actAt:int = -1000;         // the last click acted on: the same click arrives more than one way
 		private var _searchLeftAt:int = -1000;  // Esc / Enter that left the search: not also Cancel / Accept
+		private var _padSeen:Boolean = false;   // the DLL passes the pad (PadEvent): its controls come only that way
 
 		private var _title:TextField;
 		private var _status:TextField;
@@ -303,7 +304,18 @@ package {
 				return a_control != "LShoulder" && a_control != "RShoulder" && a_control != "LTrigger" && a_control != "RTrigger"
 					? true : ProcessPad(a_control, a_pressed);
 			}
-			return ProcessPad(a_control, a_pressed);
+			return _padSeen ? false : ProcessPad(a_control, a_pressed);
+		}
+
+		// The gamepad, from the DLL (src/Pad.cpp, 0.1.15): the window has no menu input context, so the game never
+		// hands it the pad's menu controls. One call per press; the left stick arrives as Up / Down / Left / Right.
+		public function PadEvent(a_control:String):void {
+			_padSeen = true;
+			if (stage && stage.focus == _search) {
+				stage.focus = null;
+				_searchLeftAt = getTimer();
+			}
+			ProcessPad(a_control, true);
 		}
 
 		private function ProcessPad(a_control:String, a_pressed:Boolean):Boolean {
@@ -325,6 +337,9 @@ package {
 				case "RShoulder": if (a_pressed) { Turn(1); } break;
 				case "LTrigger":  if (a_pressed) { NextCategory(-1); } break;
 				case "RTrigger":  if (a_pressed) { NextCategory(1); } break;
+				case "LThumb":    if (a_pressed) { Clear(); } break;
+				case "RThumb":    if (a_pressed) { Whole(); } break;
+				case "Back":      if (a_pressed) { Target(_mode == "me" ? "them" : "me"); } break;
 				default:          ours = false;
 			}
 			return ours;

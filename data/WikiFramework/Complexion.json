@@ -1,7 +1,7 @@
 {
   "mod": "Complexion",
   "name": "Complexion",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "author": "DuduPhudu",
   "nexus": 109681,
   "pages": [
@@ -119,14 +119,17 @@
         "- Open the overlay window on the NPC in your sights, or on you: {key:Complexion:complexion_window|not set}",
         "- In the window: click an overlay to put it on or take it off; the mouse wheel or Page Up / Page Down turn pages",
         "- Arrow keys move between overlays, Space puts the one in focus on or off",
+        "- Click Them / Me to switch who you dress, Random, Clear and Whole body for the rest",
         "- Enter applies, Esc or Tab cancels (the hotkey again cancels too)",
-        "- In the search box, Enter searches and Esc leaves it",
+        "- Type in the search box, Enter searches and Esc leaves it",
         "",
         "# Controller",
-        "- Open the window: MCM > Complexion > **Open the window on the NPC I aimed at** or **Open the window on me** (it opens when you close the menu). The hotkey is keyboard only: MCM hotkeys cannot hold a pad button.",
-        "- In the window: D-pad moves between overlays, A puts the one in focus on or off",
-        "- LB / RB turn pages, LT / RT change the category",
-        "- X applies, B cancels, Y rolls a random look"
+        "- Open the window: aim at someone, then MCM > Complexion > **Open the window on the NPC I aimed at**, or **Open the window on me**. It opens when you close the menu. (The hotkey is keyboard only: MCM hotkeys cannot hold a pad button.)",
+        "- D-pad or left stick: move between overlays. A: put the one in focus on or off",
+        "- LB / RB: pages. LT / RT: category",
+        "- Y: Random. L3 (press the left stick): Clear. R3 (press the right stick): Whole body. View / Back: switch Them / Me",
+        "- X: Apply. B: Cancel",
+        "- The search box needs a keyboard; on a controller, browse by category."
       ]
     },
     {

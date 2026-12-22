@@ -1,6 +1,7 @@
 #include "CoSave.h"
 #include "Camera.h"
 #include "Game.h"
+#include "Pad.h"
 #include "Papyrus.h"
 #include "Sinks.h"
 
@@ -71,6 +72,7 @@ namespace
 			if (a_message->data) {
 				CX::Game::Load();
 				CX::Sinks::Attach();
+				CX::Pad::Install();
 			}
 			break;
 		case F4SE::MessagingInterface::kPreLoadGame:

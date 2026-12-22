@@ -56,6 +56,8 @@ set(SOURCES
 	"src/EventSources.cpp"
 	"src/Game.h"
 	"src/Game.cpp"
+	"src/Pad.h"
+	"src/Pad.cpp"
 	"src/Papyrus.h"
 	"src/Papyrus.cpp"
 	"src/Shot.h"
