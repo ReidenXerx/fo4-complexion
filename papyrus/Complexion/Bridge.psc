@@ -455,6 +455,27 @@ Function OpenWindowAfterMenu(Int aiTarget)
 	EndIf
 EndFunction
 
+; The game's own word on combat, checked against the actors around: its player flag can stay set with nobody
+; fighting (Fo4-mcp, 12-23: a whole launch "in combat", no actor within 6000 u in combat, both window routes refused).
+; Every high-process actor with 3D (NearActors) is everyone who could be fighting; when none of them is, it is stale.
+Bool Function PlayerFighting()
+	Actor player = Game.GetPlayer()
+	If !player.IsInCombat()
+		Return False
+	EndIf
+	Int[] near = Complexion:DLL.NearActors()
+	Int i = 0
+	While i < near.Length
+		Actor other = Game.GetForm(near[i]) as Actor
+		If other && other != player && !other.IsDead() && other.IsInCombat()
+			Return True
+		EndIf
+		i += 1
+	EndWhile
+	Complexion:DLL.Log("window: the game says the player is in combat, but nobody around is fighting - it opens")
+	Return False
+EndFunction
+
 Function WindowAfterMenu()
 	If !_winAfterMenu
 		Return
@@ -487,7 +508,7 @@ Function OpenWindowOn(Int aiTarget)
 		Debug.MessageBox("Complexion: Complexion.dll is not connected, so the overlay window has nothing to show.")
 		Return
 	EndIf
-	If Game.GetPlayer().IsInCombat()
+	If PlayerFighting()
 		Debug.Notification("Complexion: you are in combat - the overlay window does not open during a fight.")
 		Complexion:DLL.Log("window: not opened - the player is in combat")
 		Return

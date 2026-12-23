@@ -411,7 +411,9 @@ tally).
   without undressing or framing, or not at all, while the hotkey's worked. The MCM buttons now wait for the menus to
   close by a timer (Utility.IsInMenuMode, then UI.IsMenuOpen "PauseMenu"), not the pause menu's close event; the
   request is dropped after five minutes. A window the game never opened (5 s) is forgotten and logged, where it left
-  _winOpen set and every later open returned silently. The undress is logged.
+  _winOpen set and every later open returned silently. The undress is logged. The combat check no longer trusts the
+  player's flag alone: it stayed set a whole launch with nobody fighting (both routes refused), so the window opens
+  when no high-process actor is in combat; the refusal is named in the notice and the log.
 - Opening it on a pad: the MCM buttons (aimed-at NPC, or me). No gameplay pad combo: one would clash with other
   mods' pad controls and MCM already gives the route the owner's rule names.
 
