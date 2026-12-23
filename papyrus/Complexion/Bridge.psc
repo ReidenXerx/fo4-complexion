@@ -488,7 +488,8 @@ Function OpenWindowOn(Int aiTarget)
 		Return
 	EndIf
 	If Game.GetPlayer().IsInCombat()
-		Debug.Notification("Complexion: not in combat.")
+		Debug.Notification("Complexion: you are in combat - the overlay window does not open during a fight.")
+		Complexion:DLL.Log("window: not opened - the player is in combat")
 		Return
 	EndIf
 	If !UI.IsMenuRegistered(WindowMenu)
