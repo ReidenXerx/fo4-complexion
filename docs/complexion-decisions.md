@@ -412,8 +412,8 @@ tally).
   close by a timer (Utility.IsInMenuMode, then UI.IsMenuOpen "PauseMenu"), not the pause menu's close event; the
   request is dropped after five minutes. A window the game never opened (5 s) is forgotten and logged, where it left
   _winOpen set and every later open returned silently. The undress is logged. The combat check no longer trusts the
-  player's flag alone: it stayed set a whole launch with nobody fighting (both routes refused), so the window opens
-  when no high-process actor is in combat; the refusal is named in the notice and the log.
+  player's flag alone: it stayed set a whole launch with nobody near fighting (both routes refused), so the window
+  opens unless a loaded actor in combat targets the player or is within 4096 u; the one that blocks is logged.
 - Opening it on a pad: the MCM buttons (aimed-at NPC, or me). No gameplay pad combo: one would clash with other
   mods' pad controls and MCM already gives the route the owner's rule names.
 

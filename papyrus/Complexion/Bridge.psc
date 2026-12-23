@@ -457,7 +457,10 @@ EndFunction
 
 ; The game's own word on combat, checked against the actors around: its player flag can stay set with nobody
 ; fighting (Fo4-mcp, 12-23: a whole launch "in combat", no actor within 6000 u in combat, both window routes refused).
-; Every high-process actor with 3D (NearActors) is everyone who could be fighting; when none of them is, it is stale.
+; A fight counts when a loaded actor in combat is after the player or is near (FightNear): one far off in the loaded
+; cells, fighting someone else, kept the window shut too (Fo4-mcp _l7: nobody within 6000 u in combat). The actor that
+; keeps it shut is named in the log.
+Float Property FightNear = 4096.0 AutoReadOnly
 Bool Function PlayerFighting()
 	Actor player = Game.GetPlayer()
 	If !player.IsInCombat()
@@ -468,11 +471,15 @@ Bool Function PlayerFighting()
 	While i < near.Length
 		Actor other = Game.GetForm(near[i]) as Actor
 		If other && other != player && !other.IsDead() && other.IsInCombat()
-			Return True
+			Float away = other.GetDistance(player)
+			If other.GetCombatTarget() == player || away < FightNear
+				Complexion:DLL.Log("window: " + Complexion:DLL.NameOf(near[i]) + " is fighting, " + (away as Int) + " u away")
+				Return True
+			EndIf
 		EndIf
 		i += 1
 	EndWhile
-	Complexion:DLL.Log("window: the game says the player is in combat, but nobody around is fighting - it opens")
+	Complexion:DLL.Log("window: the game says the player is in combat, but nobody near is fighting them - it opens")
 	Return False
 EndFunction
 
