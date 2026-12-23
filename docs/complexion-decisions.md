@@ -407,6 +407,11 @@ tally).
   (it opened the Pip-Boy behind the closing window; the hook tells the window Cancel itself); the MCM buttons wait
   for the pause menu to close only when it is open (a waiting request fired minutes later); the panel lower-cases
   the mode (Papyrus's pooled "Me" stopped a second View press going back to Them).
+- 0.1.18, Fusion UI audit (General-mods, Dudu 12-23; Fo4-mcp in Ivy's Fusion setup): from MCM the window came up
+  without undressing or framing, or not at all, while the hotkey's worked. The MCM buttons now wait for the menus to
+  close by a timer (Utility.IsInMenuMode, then UI.IsMenuOpen "PauseMenu"), not the pause menu's close event; the
+  request is dropped after five minutes. A window the game never opened (5 s) is forgotten and logged, where it left
+  _winOpen set and every later open returned silently. The undress is logged.
 - Opening it on a pad: the MCM buttons (aimed-at NPC, or me). No gameplay pad combo: one would clash with other
   mods' pad controls and MCM already gives the route the owner's rule names.
 

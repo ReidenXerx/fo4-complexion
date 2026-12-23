@@ -9,6 +9,7 @@ Scriptname Complexion:Bridge extends Quest
 
 Int Property Protocol = 3 AutoReadOnly  ; 2: the overlay window (C-19); 3: NearActors
 Int Property kPollTimer = 1 AutoReadOnly
+Int Property kWindowTimer = 2 AutoReadOnly  ; an MCM button's window, once the menus are closed
 Float Property PollSeconds = 4.0 AutoReadOnly
 Float Property BusyPollSeconds = 1.0 AutoReadOnly
 ; Two looks a second, the nearest first (the plugin's NextOrder): a crowd loading at once (downtown Boston) was
@@ -102,6 +103,10 @@ Function PushSettings()
 EndFunction
 
 Event OnTimer(Int aiTimerID)
+	If aiTimerID == kWindowTimer
+		WindowAfterMenu()
+		Return
+	EndIf
 	If aiTimerID != kPollTimer || !_plugin
 		Return
 	EndIf
@@ -381,8 +386,9 @@ Int Property PipBoyID = 0x021B3B AutoReadOnly         ; the Pip-Boy (Fallout4.es
 Int _winThem = 0            ; the NPC aimed at when the window opened, 0 for none
 Bool _winMe = False         ; the window is on the player
 Bool _winApplied = False    ; Apply was pressed: the close keeps what is on
-Bool _winAfterMenu = False  ; an MCM button asked for the window: it opens when the pause menu closes
+Bool _winAfterMenu = False  ; an MCM button asked for the window: it opens once the menus are closed
 Int _winAfterTarget = 0     ; ... on this NPC, 0 for the player
+Int _winAfterTries = 0      ; the times kWindowTimer found a menu still open
 Int _winSession = 0         ; bumped by every open, close and switch: older work stops
 Bool _winOpen = False
 Bool _winClosing = False    ; the close is putting things back: no new window until it is done
@@ -431,16 +437,42 @@ Function MenuOpenWindowMe()
 EndFunction
 
 Function OpenWindowAfterMenu(Int aiTarget)
-	; Only from inside the pause menu (MCM): called from anywhere else it opens now. A request left waiting opened the
-	; window minutes later, on an unrelated close of the pause menu (Fo4-mcp's pad test, 0.1.16).
-	If !UI.IsMenuOpen("PauseMenu")
+	; Called from outside any menu, it opens now. From inside one (MCM), it waits for the menus to close -- by a timer,
+	; not the pause menu's close event: under Fusion (12-23) the window opened from MCM came up wrong or not at all,
+	; while the hotkey's worked. Timers do not run while the game is in menu mode, and the timer checks again anyway.
+	; A request left waiting opened the window minutes later once (0.1.16), so it is dropped after five minutes.
+	If !Utility.IsInMenuMode() && !UI.IsMenuOpen("PauseMenu")
 		OpenWindowOn(aiTarget)
 		Return
 	EndIf
 	_winAfterMenu = True
 	_winAfterTarget = aiTarget
-	RegisterForMenuOpenCloseEvent("PauseMenu")
+	_winAfterTries = 0
+	StartTimer(0.5, kWindowTimer)
 	Debug.Notification("Complexion: the overlay window opens when you close the menu.")
+	If _plugin
+		Complexion:DLL.Log("window: opens when the menus close")
+	EndIf
+EndFunction
+
+Function WindowAfterMenu()
+	If !_winAfterMenu
+		Return
+	EndIf
+	If Utility.IsInMenuMode() || UI.IsMenuOpen("PauseMenu")
+		_winAfterTries += 1
+		If _winAfterTries < 600
+			StartTimer(0.5, kWindowTimer)
+		Else
+			_winAfterMenu = False
+			If _plugin
+				Complexion:DLL.Log("window: a menu stayed open for five minutes - the MCM request is dropped")
+			EndIf
+		EndIf
+		Return
+	EndIf
+	_winAfterMenu = False
+	OpenWindowOn(_winAfterTarget)
 EndFunction
 
 Function OpenWindowOn(Int aiTarget)
@@ -495,10 +527,22 @@ Function OpenWindowOn(Int aiTarget)
 	; and asks for its contents. A first opening also says so by itself; that one is loaded once (_winLoaded).
 	Int session = _winSession
 	Int i = 0
-	While !UI.IsMenuOpen(WindowMenu) && i < 40
+	While !UI.IsMenuOpen(WindowMenu) && i < 100
 		Utility.WaitMenuMode(0.05)
 		i += 1
 	EndWhile
+	If !UI.IsMenuOpen(WindowMenu)
+		; Never opened: no close event will come, so nothing would ever clear _winOpen and every later open would
+		; return silently -- the window is forgotten here instead, and the log says so.
+		If WindowLive(session)
+			_winOpen = False
+			_winSession += 1
+			WindowUnlockControls()
+			Complexion:DLL.Log("window: the game did not open the menu within 5 s - try again")
+			Debug.Notification("Complexion: the overlay window did not open - try again.")
+		EndIf
+		Return
+	EndIf
 	If WindowLive(session)
 		UI.Invoke(WindowMenu, "root1.Menu_mc.Begin")
 	EndIf
@@ -785,11 +829,8 @@ EndFunction
 
 Event OnMenuOpenCloseEvent(string asMenuName, bool abOpening)
 	If asMenuName == "PauseMenu"
-		If !abOpening && _winAfterMenu
-			_winAfterMenu = False
-			UnregisterForMenuOpenCloseEvent("PauseMenu")
-			OpenWindowOn(_winAfterTarget)
-		EndIf
+		; Only a registration left in a save from before 0.1.18: the timer opens the window now.
+		UnregisterForMenuOpenCloseEvent("PauseMenu")
 		Return
 	EndIf
 	If asMenuName != WindowMenu || abOpening || !_winOpen
@@ -914,6 +955,9 @@ Function WindowUndress(Actor akActor, Int aiSession)
 		akActor.UnequipItem(worn[i], npc, True)
 		i += 1
 	EndWhile
+	If _plugin
+		Complexion:DLL.Log("window: took off " + worn.Length + " piece(s)")
+	EndIf
 EndFunction
 
 Function WindowRedress()
@@ -982,10 +1026,9 @@ Function WindowForget()
 	_winApplied = False
 	_winTouched = False
 	_winTarget = 0
-	If _winAfterMenu
-		_winAfterMenu = False
-		UnregisterForMenuOpenCloseEvent("PauseMenu")
-	EndIf
+	_winAfterMenu = False
+	CancelTimer(kWindowTimer)
+	UnregisterForMenuOpenCloseEvent("PauseMenu")
 EndFunction
 
 ; Whose skin, for the panel: a name, whether an NPC was aimed at ("Them" works), "them" or "me", their sex, and
