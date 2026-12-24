@@ -459,7 +459,9 @@ EndFunction
 ; fighting (Fo4-mcp, 12-23: a whole launch "in combat", no actor within 6000 u in combat, both window routes refused).
 ; A fight counts when a loaded actor in combat is after the player or is near (FightNear): one far off in the loaded
 ; cells, fighting someone else, kept the window shut too (Fo4-mcp _l7: nobody within 6000 u in combat). The actor that
-; keeps it shut is named in the log.
+; keeps it shut is named in the log. Only an enemy counts: after a fight the player can stay "in combat" with a
+; companion (FC, 12-24: player.getcombattarget = Ivy, alive, friendly, her own target none), so teammates and anyone not
+; hostile to the player are skipped.
 Float Property FightNear = 4096.0 AutoReadOnly
 Bool Function PlayerFighting()
 	Actor player = Game.GetPlayer()
@@ -470,7 +472,7 @@ Bool Function PlayerFighting()
 	Int i = 0
 	While i < near.Length
 		Actor other = Game.GetForm(near[i]) as Actor
-		If other && other != player && !other.IsDead() && other.IsInCombat()
+		If other && other != player && !other.IsDead() && other.IsInCombat() && !other.IsPlayerTeammate() && other.IsHostileToActor(player)
 			Float away = other.GetDistance(player)
 			If other.GetCombatTarget() == player || away < FightNear
 				Complexion:DLL.Log("window: " + Complexion:DLL.NameOf(near[i]) + " is fighting, " + (away as Int) + " u away")
