@@ -418,7 +418,9 @@ tally).
   screen (no border), so on 16:10 the panel's right column, Scars, Search, Next and Cancel ran off the edge. The panel
   reads Scaleform's Extensions.visibleRect (native in Fallout4.exe) and sits 16 px inside its right edge, shrinking
   when the visible part is shorter than the panel (ultrawide); an empty rectangle keeps the old 16:9 place. The
-  visible area and the scale are logged when the window opens.
+  visible area and the scale are logged when the window opens. Not ShowAll (UI:MenuData.movieFlags = 1, Silhouette
+  S-102): that keeps the 16:9 box whole but leaves the panel mid-screen on ultrawide, over the framed NPC; Fit()
+  needs the default NoBorder (3), where visibleRect lies inside the stage, so movieFlags stays unset.
 - Opening it on a pad: the MCM buttons (aimed-at NPC, or me). No gameplay pad combo: one would clash with other
   mods' pad controls and MCM already gives the route the owner's rule names.
 
