@@ -461,21 +461,22 @@ EndFunction
 ; cells, fighting someone else, kept the window shut too (Fo4-mcp _l7: nobody within 6000 u in combat). The actor that
 ; keeps it shut is named in the log. Only an enemy counts: after a fight the player can stay "in combat" with a
 ; companion (FC, 12-24: player.getcombattarget = Ivy, alive, friendly, her own target none), so teammates and anyone not
-; hostile to the player are skipped.
+; hostile to the player are skipped. 0.1.20: only the player's own combat targets are asked (GetAllCombatTargets), not
+; every loaded actor -- two calls per actor over a settlement held the window back 5 s (Fo4-mcp r59, no enemy near).
 Float Property FightNear = 4096.0 AutoReadOnly
 Bool Function PlayerFighting()
 	Actor player = Game.GetPlayer()
 	If !player.IsInCombat()
 		Return False
 	EndIf
-	Int[] near = Complexion:DLL.NearActors()
+	Actor[] foes = player.GetAllCombatTargets()
 	Int i = 0
-	While i < near.Length
-		Actor other = Game.GetForm(near[i]) as Actor
+	While foes && i < foes.Length
+		Actor other = foes[i]
 		If other && other != player && !other.IsDead() && other.IsInCombat() && !other.IsPlayerTeammate() && other.IsHostileToActor(player)
 			Float away = other.GetDistance(player)
 			If other.GetCombatTarget() == player || away < FightNear
-				Complexion:DLL.Log("window: " + Complexion:DLL.NameOf(near[i]) + " is fighting, " + (away as Int) + " u away")
+				Complexion:DLL.Log("window: " + Complexion:DLL.NameOf(other.GetFormID()) + " is fighting, " + (away as Int) + " u away")
 				Return True
 			EndIf
 		EndIf
