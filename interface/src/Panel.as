@@ -8,12 +8,14 @@ package {
 	import flash.events.IOErrorEvent;
 	import flash.events.KeyboardEvent;
 	import flash.events.MouseEvent;
+	import flash.geom.Rectangle;
 	import flash.net.URLRequest;
 	import flash.text.TextField;
 	import flash.text.TextFieldAutoSize;
 	import flash.text.TextFieldType;
 	import flash.text.TextFormat;
 	import flash.utils.getTimer;
+	import scaleform.gfx.Extensions;
 
 	// C-19: the overlay window's panel, ported from Silhouette's picker (S-79). Whose skin (an NPC the player aimed
 	// at, or the player), the overlays by category -- each with its picture when it is one of Complexion's own --
@@ -41,6 +43,8 @@ package {
 		private static const CARD_W:Number = 94;
 		private static const CARD_H:Number = 122;
 		private static const GRID_Y:Number = Y + 218;
+		private static const H:Number = GRID_Y - Y + ROWS * (CARD_H + 6) + 92;   // the panel's height
+		private static const EDGE:Number = 16;        // room kept between the panel and the screen's right edge
 		private static const GAME_FONT:String = "$MAIN_Font";
 		private static const CATS:Array = ["on", "all", "skin", "hair", "scars", "tattoos", "rough", "paint", "nails"];
 		private static const CAT_NAMES:Array = ["On them", "All", "Skin", "Hair", "Scars", "Tattoos", "Rough", "Paint", "Nails"];
@@ -92,10 +96,9 @@ package {
 		private var _me:Sprite;
 
 		public function Panel() {
-			var h:Number = GRID_Y - Y + ROWS * (CARD_H + 6) + 92;
 			graphics.lineStyle(2, 0xFFFFFF, 0.6);
 			graphics.beginFill(0x000000, 0.85);
-			graphics.drawRect(X, Y, W, h);
+			graphics.drawRect(X, Y, W, H);
 			graphics.endFill();
 
 			_title = Text(this, 26, X + 16, Y + 6, W - 32);
@@ -194,7 +197,32 @@ package {
 
 		public function Connect(a_f4se:Object):void {
 			_f4se = a_f4se;
+			Note(Fit());
 			Ready();
+		}
+
+		// The layout is drawn for a 16:9 screen, the panel against its right edge. The game crops a 16:9 menu to fill
+		// other screens, so on 16:10 the right card column, Scars, Search, Next and Cancel ran off the edge (player
+		// report, 1920x1200, 12-28). The panel moves into the part of the stage the screen shows, and shrinks when that
+		// part is shorter than the panel (ultrawide). Unknown (empty rectangle): the 16:9 place, as before.
+		private function Fit():String {
+			var r:Rectangle = null;
+			try {
+				r = Extensions.visibleRect;
+			} catch (e:Error) {
+				r = null;
+			}
+			if (r == null || r.width <= 0 || r.height <= 0) {
+				x = y = 0;
+				scaleX = scaleY = 1;
+				return "screen: the visible area is unknown - the 16:9 layout";
+			}
+			var s:Number = Math.min(1, (r.width - 2 * EDGE) / W, (r.height - 2 * Y) / H);
+			scaleX = scaleY = s;
+			x = r.right - EDGE - (X + W) * s;
+			y = r.top + Y - Y * s;
+			return "screen: visible " + Math.round(r.left) + "," + Math.round(r.top) + " " + Math.round(r.width) + "x" +
+				Math.round(r.height) + " of 1280x720, the panel at scale " + Math.round(s * 100) + "%";
 		}
 
 		// Whose skin: a name, whether an NPC was aimed at ("Them" works), "them" or "me", their sex and the build of
@@ -377,6 +405,8 @@ package {
 
 		private function OnStage(e:Event):void {
 			stage.addEventListener(KeyboardEvent.KEY_DOWN, OnKey);
+			stage.addEventListener(Event.RESIZE, function (e:Event):void { Fit(); });
+			Fit();
 		}
 
 		private function OnWatch(e:Event):void {

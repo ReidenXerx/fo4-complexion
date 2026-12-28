@@ -414,6 +414,11 @@ tally).
   _winOpen set and every later open returned silently. The undress is logged. The combat check no longer trusts the
   player's flag alone: it stayed set a whole launch with nobody near fighting (both routes refused), so the window
   opens unless a loaded enemy (hostile to the player, not a teammate) in combat targets the player or is within 4096 u; the one that blocks is logged.
+- 0.1.19, any screen shape (player report, 1920x1200 borderless, 12-28): the game crops a 16:9 menu to fill the
+  screen (no border), so on 16:10 the panel's right column, Scars, Search, Next and Cancel ran off the edge. The panel
+  reads Scaleform's Extensions.visibleRect (native in Fallout4.exe) and sits 16 px inside its right edge, shrinking
+  when the visible part is shorter than the panel (ultrawide); an empty rectangle keeps the old 16:9 place. The
+  visible area and the scale are logged when the window opens.
 - Opening it on a pad: the MCM buttons (aimed-at NPC, or me). No gameplay pad combo: one would clash with other
   mods' pad controls and MCM already gives the route the owner's rule names.
 
